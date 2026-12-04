@@ -658,7 +658,7 @@ async function start(){const code=S.get('ps.code',null);
 function boot(){CLUBS=DATA.clubs;(function(){const q=new URLSearchParams(location.search);const c=+q.get('club');if(!cfg.role&&c>=1&&c<=12){st.setupRole='oic';st.setupClub=c-1}if(!cfg.role&&q.get('role')==='comp'){st.allowComp=true;st.setupRole='comp'}})();
 render();}
 start();
-if('serviceWorker' in navigator&&/github\.io$|^localhost$/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!FRAMED){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})}
 </script>
 </body>
 </html>
