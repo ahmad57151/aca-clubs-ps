@@ -1,4 +1,4 @@
-const C='cps-v9';const F=['./','index.html','app.webmanifest','cps-192.png','cps-512.png','cps-maskable.png'];
+const C='cps-v10';const F=['./','index.html','app.webmanifest','cps-192.png','cps-512.png','cps-maskable.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
 // Only remove this app's own old caches ('cps-...'); other apps on the same site keep theirs.
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('cps-')).map(x=>caches.delete(x)))));self.clients.claim()});
